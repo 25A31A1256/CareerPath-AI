@@ -1,0 +1,17 @@
+
+class: StudentProfile
+table: student_profile
+
+fields:
+  authUserId: String
+  fullName: String
+  college: String
+  branch: String
+  studyYear: String
+  skills: String
+  interests: String
+
+indexes:
+  student_profile_auth_user_id_idx:
+    fields: authUserId
+    unique: true

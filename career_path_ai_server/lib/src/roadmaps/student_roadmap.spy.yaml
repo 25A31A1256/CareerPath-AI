@@ -1,0 +1,14 @@
+
+class: StudentRoadmap
+table: student_roadmap
+
+fields:
+  authUserId: String
+  targetCareer: String
+  completedSteps: String
+  updatedAt: DateTime
+
+indexes:
+  student_roadmap_auth_user_id_idx:
+    fields: authUserId
+    unique: true

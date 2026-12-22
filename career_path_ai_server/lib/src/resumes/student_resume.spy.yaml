@@ -1,0 +1,50 @@
+
+class: StudentResume
+table: student_resume
+
+fields:
+  authUserId: String
+  fullName: String
+  email: String
+  phone: String
+  location: String
+  address: String?
+  professionalSummary: String
+
+  # 10th / SSC Education
+  tenthSchool: String?
+  tenthBoard: String?
+  tenthYear: String?
+  tenthPercentage: String?
+
+  # Intermediate Education
+  intermediateCollege: String?
+  intermediateGroup: String?
+  intermediateBoard: String?
+  intermediateYear: String?
+  intermediatePercentage: String?
+
+  # B.Tech Education
+  btechCollege: String?
+  btechUniversity: String?
+  btechBranch: String?
+  btechYear: String?
+  btechCgpa: String?
+
+  # Professional Details
+  education: String
+  skills: String
+  projects: String
+  experience: String
+  certifications: String
+  links: String
+
+  # Additional Details
+  languages: String?
+  hobbies: String?
+  achievements: String?
+
+indexes:
+  student_resume_auth_user_id_idx:
+    fields: authUserId
+    unique: true
