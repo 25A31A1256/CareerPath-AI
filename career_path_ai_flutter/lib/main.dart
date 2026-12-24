@@ -197,7 +197,7 @@ class CareerPathApp extends StatelessWidget {
           ),
         ),
       ),
-      home: const AuthGate(),
+      home: const CareerPathHome(),
     );
   }
 }

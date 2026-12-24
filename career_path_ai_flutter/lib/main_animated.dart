@@ -183,7 +183,7 @@ class CareerPathApp extends StatelessWidget {
           ),
         ),
       ),
-      home: const AuthGate(),
+      home: const CareerPathHome(),
     );
   }
 }
@@ -338,39 +338,7 @@ class _CareerPathHomeState extends State<CareerPathHome> {
                 ),
               ],
             ),
-            actions: [
-              // Quick access to the student's saved profile.
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 7),
-                child: Tooltip(
-                  message: 'Open Student Profile',
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(24),
-                    onTap: () {
-                      setState(() => selectedIndex = 5);
-                    },
-                    child: const CircleAvatar(
-                      radius: 19,
-                      backgroundColor: Color(0xFFE8EEFF),
-                      child: Icon(
-                        Icons.person_rounded,
-                        color: Color(0xFF3157D5),
-                        size: 23,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              IconButton(
-                tooltip: 'Sign out',
-                onPressed: () async {
-                  await client.auth.signOutDevice();
-                },
-                icon: const Icon(Icons.logout_rounded),
-              ),
-              const SizedBox(width: 12),
-            ],
+            actions: [],
           ),
           body: Row(
             children: [

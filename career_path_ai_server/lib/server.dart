@@ -1,3 +1,4 @@
+import 'package:serverpod/serverpod.dart' as sp;
 import 'dart:io';
 
 import 'package:serverpod_auth_idp_server/core.dart';
@@ -12,7 +13,32 @@ import 'src/web/routes/app_config_route.dart';
 void run(List<String> args) async {
   // Initialize Serverpod. The generated Serverpod class is already connected
   // with your project's generated code.
-  final pod = Serverpod(args);
+  final pod = Serverpod(
+  args,
+  httpResponseHeaders: Headers.build((mh) {
+    mh.accessControlAllowOrigin =
+        AccessControlAllowOriginHeader.origin(
+      origin: sp.Origin.parse('https://careerpath-ai.serverpod.space'),
+    );
+
+    mh.accessControlAllowCredentials = true;
+
+    mh.accessControlAllowMethods =
+        AccessControlAllowMethodsHeader.methods([
+      Method.post,
+    ]);
+  }),
+  httpOptionsResponseHeaders: Headers.build((mh) {
+    mh.accessControlAllowHeaders =
+        AccessControlAllowHeadersHeader.headers([
+      'Content-Type',
+      'Authorization',
+      'Accept',
+      'User-Agent',
+      'X-Requested-With',
+    ]);
+  }),
+);
 
   // Initialize authentication services for the server.
   // Token managers will be used to validate and issue authentication keys,
